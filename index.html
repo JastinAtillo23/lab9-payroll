@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Lab 9 - Simple Payroll (DOM)</title>
+  <link rel="stylesheet" href="style.css" />
+</body>
+</head>
+<body>
+  <div class="main-container">
+    <header class="header">
+      <h1>Basic Payroll System</h1>
+      <p>DOM Manipulation Lab — Add, Edit, Delete, Calculate</p>
+    </header>
+   
+    <main class="content-grid">
+      <!-- LEFT PANEL: EMPLOYEE INPUT -->
+      <section class="panel input-panel">
+        <h2>Employee Payroll Input</h2>
+       
+        <form id="payrollForm" autocomplete="off">
+          <div class="form-group">
+            <label>Employee Name</label>
+            <input id="empName" type="text" placeholder="" required />
+          </div>
+ 
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hours Worked</label>
+              <input id="hours" type="number" min="0" step="0.01" placeholder="" required />
+            </div>
+            <div class="form-group">
+              <label>Hourly Rate</label>
+              <input id="rate" type="number" min="0" step="0.01" placeholder="" required />
+            </div>
+          </div>
+ 
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tax (%)</label>
+              <input id="tax" type="number" min="0" step="0.01" value="10" required />
+            </div>
+            <div class="form-group">
+              <label>Other Deductions</label>
+              <input id="otherDed" type="number" min="0" step="0.01" value="0" required />
+            </div>
+          </div>
+
+          <div class="formula-display">
+            <p>💡 <strong>Gross</strong> = Hours × Rate | <strong>Tax Deduction</strong> = Gross × (Tax% ÷ 100) | <strong>Net</strong> = Gross - Tax - Other</p>
+          </div>
+ 
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn-primary">Add to Payroll</button>
+            <button type="button" class="btn-secondary" id="resetBtn">Clear Form</button>
+          </div>
+        </form>
+      </section>
+ 
+      <!-- RIGHT PANEL: PAYROLL LIST -->
+      <section class="panel list-panel">
+        <div class="panel-header">
+          <h2>Payroll List</h2>
+          <div class="panel-actions">
+            <button type="button" class="btn-action" id="clearAllBtn">Clear All</button>
+            <button type="button" class="btn-action" id="exportBtn">Export CSV</button>
+          </div>
+        </div>
+ 
+        <div class="table-container">
+          <table class="payroll-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Hours</th>
+                <th>Rate</th>
+                <th>Gross</th>
+                <th>Tax</th>
+                <th>Other</th>
+                <th>Net</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="payrollTbody">
+
+              <!-- Dynamic rows will be inserted here -->
+               
+            </tbody>
+          </table>
+        </div>
+ 
+        <div class="summary-cards">
+          <div class="summary-card">
+            <p class="summary-label">Employees</p>
+            <p class="summary-value" id="sumEmployees">0</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Total Gross</p>
+            <p class="summary-value" id="sumGross">₱0.00</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Total Deductions</p>
+            <p class="summary-value" id="sumDed">₱0.00</p>
+          </div>
+          <div class="summary-card highlight">
+            <p class="summary-label">Total Net Pay</p>
+            <p class="summary-value" id="sumNet">₱0.00</p>
+          </div>
+        </div>
+
+        <div class="tip-message">
+          💡 Tip: Your data is automatically saved and will persist even after refreshing the page!
+        </div>
+      </section>
+    </main>
+ 
+    <footer class="footer">
+      <small>Lab 9 — Basic Payroll System using DOM Manipulation</small>
+    </footer>
+  </div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
